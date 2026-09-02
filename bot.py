@@ -56,12 +56,6 @@ def get_history(user_id):
         user_history[user_id] = []
     return user_history[user_id]
 
-def add_to_history(user_id, role, text):
-    history = get_history(user_id)
-    history.append({"role": role, "content": text})
-    if len(history) > 10:
-        history.pop(0)
-
 def transcribe_voice(file_id):
     try:
         file_info = bot.get_file(file_id)
@@ -81,6 +75,8 @@ def transcribe_voice(file_id):
         return None
     except Exception:
         return None
+
+# ===== ОБРАБОТЧИКИ КОМАНД (идут первыми) =====
 
 @bot.message_handler(commands=['start'])
 def send_welcome(message):
@@ -161,6 +157,8 @@ def show_models(message):
         reply_markup=markup
     )
 
+# ===== ОБРАБОТЧИК КНОПОК =====
+
 @bot.callback_query_handler(func=lambda call: call.data.startswith("model_"))
 def set_model_callback(call):
     model_id = call.data.split("_")[1]
@@ -178,6 +176,8 @@ def set_model_callback(call):
         call.message.message_id,
         parse_mode="MarkdownV2"
     )
+
+# ===== ОБРАБОТЧИК ГОЛОСОВЫХ =====
 
 @bot.message_handler(content_types=['voice'])
 def handle_voice(message):
@@ -222,14 +222,10 @@ def handle_voice(message):
     except Exception as e:
         bot.reply_to(message, f"❌ Сбой: {str(e)[:200]}")
 
-# ===== ГЛАВНОЕ ИСПРАВЛЕНИЕ =====
-# Обработчик всех текстовых сообщений — теперь он НЕ перехватывает команды
-@bot.message_handler(func=lambda message: True, content_types=['text'])
+# ===== ОБРАБОТЧИК ВСЕХ ТЕКСТОВЫХ СООБЩЕНИЙ (САМЫЙ ПОСЛЕДНИЙ) =====
+
+@bot.message_handler(func=lambda message: True)
 def handle_message(message):
-    # ПРОВЕРКА: если сообщение начинается с "/" — это команда, игнорируем её
-    if message.text.startswith('/'):
-        return
-    
     try:
         user_id = message.chat.id
 
