@@ -27,7 +27,7 @@ user_history = {}
 user_requests = {}
 
 def get_user_model(user_id):
-    return user_models.get(user_id, "claude-opus-4-8")
+    return user_models.get(user_id, "gpt-4o-mini")
 
 def set_user_model(user_id, model_id):
     user_models[user_id] = model_id
