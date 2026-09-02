@@ -5,7 +5,7 @@ from datetime import date
 import os
 
 API_KEY = "sk-cduX9UbA3kV92Y0ecbbtL8TpoIRQZevma5bQZVVPWdVtv0Kx"
-BOT_TOKEN = "8622244996:AAFWpeYRPySa2-kZYu2HVse-CocdIkaQsRc"
+BOT_TOKEN = "8940791068:AAHQTMEEs2Ucc2o75Pp64GwhShF0lZM0H5I"
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
