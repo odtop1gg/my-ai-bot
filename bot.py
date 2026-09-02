@@ -2,7 +2,7 @@ import telebot
 import requests
 
 API_KEY = "sk-cduX9UbA3kV92Y0ecbbtL8TpoIRQZevma5bQZVVPWdVtv0Kx"
-BOT_TOKEN = "8802467876:AAFFOi0JB97TPlENCKtPLwB2IvbO7srbY6I"  # Замени на свой новый токен
+BOT_TOKEN = "8577885063:AAGz_CV2IOcuux28LHRwbzLt9MszuRI2uzw"  # Замени на свой новый токен
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
