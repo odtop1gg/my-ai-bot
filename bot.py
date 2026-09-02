@@ -85,7 +85,7 @@ def transcribe_voice(file_id):
 @bot.message_handler(commands=['start'])
 def send_welcome(message):
     welcome_text = (
-        "🤖 *Добро пожаловать в AI-помощник от SmartBot\!*\n\n"
+        "🤖 *Добро пожаловать в AI-помощник от SmartBot\\!*\n\n"
         "Я — мощный ИИ с доступом к GPT\\-5, Claude Opus и DeepSeek.\n"
         "Выбирай модель через `/model` и задавай любые вопросы.\n\n"
         "📖 *Команды:*\n"
@@ -189,16 +189,13 @@ def handle_voice(message):
         
         bot.send_chat_action(user_id, 'typing')
         
-        # Распознаём голос
         text = transcribe_voice(message.voice.file_id)
         if not text:
             bot.reply_to(message, "❌ Не удалось распознать голосовое сообщение.")
             return
         
-        # Отправляем распознанный текст
         bot.reply_to(message, f"📝 *Распознано:*\n{text}\n\n⏳ Ожидай ответ...", parse_mode="Markdown")
         
-        # Отвечаем на распознанный текст
         model = get_user_model(user_id)
         history = get_history(user_id)
         history.append({"role": "user", "content": text})
@@ -225,8 +222,14 @@ def handle_voice(message):
     except Exception as e:
         bot.reply_to(message, f"❌ Сбой: {str(e)[:200]}")
 
-@bot.message_handler(func=lambda message: True)
+# ===== ГЛАВНОЕ ИСПРАВЛЕНИЕ =====
+# Обработчик всех текстовых сообщений — теперь он НЕ перехватывает команды
+@bot.message_handler(func=lambda message: True, content_types=['text'])
 def handle_message(message):
+    # ПРОВЕРКА: если сообщение начинается с "/" — это команда, игнорируем её
+    if message.text.startswith('/'):
+        return
+    
     try:
         user_id = message.chat.id
 
